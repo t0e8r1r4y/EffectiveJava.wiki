@@ -144,7 +144,30 @@ try{
 > 예외 번역 : 상위 계층에서는 저수준 예외를 잡아 자신의 추상화 수준에 맞는 예외로 바꿔 던진다.  
 > 예외 연쇄 : 문제의 근본 원인인 저수준 예외를 고수준 예외에 실어 보내는 방식이다.
 
-
+```JAVA
+// 예외 번역
+try {
+  ... // 저수준 추상화를 이용한다.
+} catch (LowerLevelException e) {
+  throw new HigherLevelException(...);
+}
+```
+```JAVA
+// 예외 연쇄
+try {
+  ... // 저수준 추상화를 이용한다.
+} catch (LowerLevelException cause) {
+  throw new HigherLevelException(cause); // 저수준 예외를 고수준 예외에 실어 보낸다.
+}
+```
+```JAVA
+// 예외 연쇄용 생성자
+class HigherLevelException extends Exception {
+  HigherLevelException(Throwable cause) {
+    super(cause);
+  }
+}
+```
 
 
 <br/>
