@@ -183,6 +183,21 @@ public  IndexOutOfBoundsException(int lowerBound, int upperBound, int index) {
 ## 가능한 한 실패 원자적으로 만들어라 ( 아이템 76 )
 > 호출된 메서드가 실패하더라도 해당 객체는 메서드 호출 전 상태를 유지해야 한다.
 
+- 불변 객체를 반든다. 메서드가 실패하면 새로운 객체가 만들어지지는 않을 수 있으나 기존 객체가 불안정한 상태를 가지는 일은 절대 없다.
+- 가변 객체의 메서드를 실패 원자적으로 만드는 가장 흔한 방법은 작업 수행에 앞서 매개변수의 유효성을 검사하는 것이다.
+```JAVA
+public Object pop(){
+  if( size == 0 ) {
+    throw new EmptyStackException();
+    Object result = elements[--size];
+    elements[size] = null; // 다 쓴 참조 해제
+    return result;
+  }
+}
+```
+- 실패할 가능성이 있는 모든 코드를, 객체의 상태를 바꾸는 코드보다 앞에 배치하도록 한다.
+- 작업 도중 발생하는 실패를 가로채는 복구코드를 작성하여 작업 전 상태로 되돌리는 방법
+
 <br/>
 
 ## 예외를 무시하지 말라 ( 아이템 77 )
