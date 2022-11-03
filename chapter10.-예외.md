@@ -1,5 +1,23 @@
 # chapter10. 예외
 
+## 사전지식
+![java예외](https://user-images.githubusercontent.com/91730236/199632792-f52424ad-812a-4dce-a0ab-565318478223.png)
+
+#### 검사와 비검사
+- Java의 예외처리는 Throwable을 모두 상속하고 있으며 크게 Exception과 Error로 나뉜다.
+- Exception은 Checked형의 `검사 예외`이고,
+- Error, RuntimeException은 UnChecked형의 `비검사 예외`이다.
+
+#### 검사 예외
+- 개발자가 명시해야 하는 부분은 검사 예외인 Exception으로 어플리케이션 수행 중에 일어날법한 예외를 검사하고 대비하라는 목적으로 사용한다,
+- 대표적으로 InterruptedException이며 sleep() 메서드는 interrupt() 함수 호출 시 interruptedException이 발생 할 수 있으니 대비해야 한다.
+- 과도하게 예외 검출을 하면 시스템의 성능이 떨어진다.
+
+#### 비검사 예외
+- Error는 시스템적인 예외를 의미하고 개발자가 예외를 잡지 말라고 하며 심각한 상황에서 발생하는 예외를 의미한다.
+- 일반적으로 JVM이 자원부족, 불변식 깨짐 등 더 이상 수행을 계속할 수 없는 상황을 나타낼 때 사용한다.
+- Exception을 상속 받았지만 RuntimeException은 Unckecked로 비검사 예외이다.
+
 ## 예외는 진짜 예외 상황에만 사용해라 ( 아이템 69 )
 > 예외는 예외 상황에서 쓸 의도로 설계되었다. 정상적인 제어 흐름에서 사용해서는 안 되며, 이를 프로그래머에게 강요하는 API를 만들어서도 안된다.
 
