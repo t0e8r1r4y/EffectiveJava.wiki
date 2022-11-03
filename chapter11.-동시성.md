@@ -2,6 +2,14 @@
 
 <br/>
 
+## 사전지식
+- [프로세스와 쓰레드](https://github.com/t0e8r1r4y/blogContents/blob/main/OSConcepts/ProcessAndThread.md)
+- 쓰레드와 [동시성제어](https://github.com/t0e8r1r4y/blogContents/blob/main/OSConcepts/Concurrency.md)
+- 특정 언어에만 종속되는 이야기가 아니기 때문에 보편적인 개념과 언어적 특성을 구분해서 정리하는게 중요해보인다.
+- 너무 깊이를 추구하면 논문이나 커널, 운영체제까지 deep하게 가야되므로, 어플리케이션 개발 단계에서는 관련 라이브러리의 동작 정도만 이해하는게 좋다.
+
+<br/>
+
 ## 공유 중인 가변 데이터는 동기화해 사용하라 ( 아이템 78 )
 
 <br/>
