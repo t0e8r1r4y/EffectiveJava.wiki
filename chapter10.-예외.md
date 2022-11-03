@@ -161,6 +161,22 @@ try{
 <br/>
 
 ## 예외의 상세 메시지에 실패 관련 정보를 담으라 ( 아이템 75 )
+> 실패의 순간을 포착하려면 발생한 예외에 관여된 모든 매개변수와 필드의 값을 실패 메시지에 담아야 한다.  
+
+- 예외에 관련된 모든 매개변수와 필드의 값을 실패 메시지에 담되 너무 장황할 필요는 없다. 오히려 명료해야 한다.
+- 보안과 관련된 정보는 담아서는 안된다. ( 당연 )
+- 실패를 적절히 포착하려면 필요한 정보를 예외 생성자에서 모두 받아서 상세 메시지까지 미리 생성해놓는 방법도 괜찮다 -> 이런 방식을 사용하면 API 사용자에게 던지는 메시지도 일관성이 생긴다.
+```JAVA
+public  IndexOutOfBoundsException(int lowerBound, int upperBound, int index) {
+  // 실패를 포착하는 상세 메시지를 생성한다.
+  super(String.format("최소값: %d, 최대값: %d, 인덱스: %d", lowerBound, upperBound, index));
+
+  // 프로그램에서 이용할 수 있도록 실패 정보를 저장해 둔다.
+  this.lowerBound = lowerBound;
+  this.upperBound = upperBound;
+  this.index = index;
+}
+```
 
 <br/>
 
